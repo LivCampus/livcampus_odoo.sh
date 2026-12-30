@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-inherit="hr_attendance.public_kiosk_app" t-inherit-mode="extension">
+        <xpath expr="//CardLayout" position="inside">
+            <div t-if="state.active_display === 'paro'" class="d-flex flex-column gap-4 m-auto text-center">
+                <h2 t-if="state.mensajeParo" t-esc="state.mensajeParo"/>
+                <t t-else="">
+                    <button class="btn btn-primary btn-lg p-4" t-on-click="() => this.reportarParo()">Estoy en paro técnico</button>
+                    <button class="btn btn-light btn-lg p-4" t-on-click="() => this.registrarAsistencia()">Entrada / salida a laborar</button>
+                    <button class="btn btn-link" t-on-click="() => this.cerrarParo()">Cancelar</button>
+                </t>
+            </div>
+        </xpath>
+    </t>
+</templates>
